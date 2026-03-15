@@ -1,0 +1,14 @@
+# Render Blueprint: deploy at https://dashboard.render.com/blueprints
+# Connect your repo and ensure GEMINI_API_KEY is set in Environment.
+
+services:
+  - type: web
+    name: nano-banana-pro
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+    healthCheckPath: /health

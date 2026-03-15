@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nano Banana Pro — Private Image Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🍌</span>
+        <h1>Nano Banana Pro</h1>
+        <span class="badge">Local</span>
+      </div>
+      <p class="tagline">Private image generation with Google Gemini — run everything on your machine.</p>
+    </header>
+
+    <main class="main">
+      <section class="panel create-panel">
+        <h2>Create</h2>
+
+        <div class="field">
+          <label for="style">Visual style (Higgsfield-style)</label>
+          <select id="style">
+            <option value="">General</option>
+            <option value="old anime, vintage anime style">Old Anime</option>
+            <option value="manga style, black and white manga">Manga</option>
+            <option value="claymation, clay 3D style">Clay</option>
+            <option value="cartoon, vibrant cartoon style">Cartoon</option>
+            <option value="voxel art, blocky pixel 3D">Voxel Art</option>
+            <option value="photorealistic, 8k, detailed">Photorealistic</option>
+            <option value="watercolor painting, soft edges">Watercolor</option>
+            <option value="oil painting, classical art">Oil Painting</option>
+            <option value="minimalist, clean flat design">Minimalist</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="prompt">Prompt</label>
+          <textarea id="prompt" rows="4" placeholder="Describe the image you want… e.g. A cozy café in Paris, morning light."></textarea>
+        </div>
+
+        <div class="field">
+          <label>Reference images</label>
+          <p class="hint">Add multiple images for style, composition, or editing. You can also pick from your previous generations below.</p>
+          <div class="ref-actions">
+            <button type="button" class="btn btn-secondary" id="addRefBtn">+ Upload reference</button>
+            <input type="file" id="refInput" accept="image/*" multiple hidden />
+          </div>
+          <div class="ref-list" id="refList"></div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="field">
+            <label for="model">Model</label>
+            <select id="model">
+              <option value="nano-banana-pro" selected>Nano Banana Pro</option>
+              <option value="nano-banana-2">Nano Banana 2</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="imageSize">Resolution</label>
+            <select id="imageSize">
+              <option value="1K">1K</option>
+              <option value="2K" selected>2K</option>
+              <option value="4K">4K</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aspectRatio">Aspect ratio</label>
+            <select id="aspectRatio">
+              <option value="1:1">1:1</option>
+              <option value="5:4">5:4</option>
+              <option value="4:5">4:5</option>
+              <option value="3:4">3:4</option>
+              <option value="4:3">4:3</option>
+              <option value="2:3">2:3</option>
+              <option value="3:2">3:2</option>
+              <option value="9:16">9:16</option>
+              <option value="16:9" selected>16:9</option>
+              <option value="21:9">21:9</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="personGeneration">Person generation</label>
+            <select id="personGeneration">
+              <option value="ALLOW_ADULT" selected>Allow adult</option>
+              <option value="ALLOW_ALL">Allow all</option>
+              <option value="ALLOW_NONE">None</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field checkbox-field">
+          <label class="checkbox-label">
+            <input type="checkbox" id="useGoogleSearch" />
+            <span>Use Google Search (real-time info, e.g. weather, facts)</span>
+          </label>
+        </div>
+
+        <div class="generate-row">
+          <button type="button" class="btn btn-primary" id="generateBtn">
+            <span class="btn-text">Generate</span>
+            <span class="btn-loader" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="result-area" id="resultArea" hidden>
+          <h3>Result</h3>
+          <div class="result-image-wrap">
+            <img id="resultImage" alt="Generated image" />
+          </div>
+          <div class="result-actions">
+            <a id="downloadResult" class="btn btn-secondary" download="nano-banana.png">Download</a>
+            <button type="button" class="btn btn-secondary" id="useAsRefBtn">Use as reference</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel gallery-panel">
+        <h2>Previous generations</h2>
+        <p class="hint">Click an image to add it as a reference for the next generation.</p>
+        <div class="gallery" id="gallery"></div>
+        <div class="gallery-empty" id="galleryEmpty">No generations yet. Create your first image above.</div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

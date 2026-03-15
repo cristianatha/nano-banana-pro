@@ -1,0 +1,16 @@
+{
+  "name": "nano-banana-pro",
+  "version": "1.0.0",
+  "description": "Private local image generator with Google Nano Banana (Gemini) API",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0"
+  }
+}
